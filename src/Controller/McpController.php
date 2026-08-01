@@ -8,11 +8,15 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class McpController extends AbstractController
 {
+    public function __construct(private readonly string $mcpPublicUrl)
+    {
+    }
+
     #[Route('/mcp', name: 'app_mcp_dashboard')]
     public function index(): Response
     {
         return $this->render('mcp/index.html.twig', [
-            'mcp_url' => 'http://localhost:8000',
+            'mcp_url' => $this->mcpPublicUrl,
         ]);
     }
 }

@@ -56,3 +56,6 @@ package-lock.json
 .claude/
 *.code-workspace
 ###< local tooling (not shared) ###
+
+# AI scratch/task files - never commit
+.local/

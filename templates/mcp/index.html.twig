@@ -21,11 +21,12 @@
 
         <div class="mcp-instructions">
             <h2>Instrukcja obsługi</h2>
-            <p>Ten serwer MCP (Model Context Protocol) udostępnia narzędzia (Tools) gotowe do integracji z AI lub innymi usługami. Traktujemy te narzędzia jako aplikacje demo pokazujące możliwości protokołu MCP.</p>
+            <p>To REST API do wykonywania narzędzi (Tools), nie standardowy transport MCP JSON-RPC/SSE — nie da się go podłączyć jako zwykłego serwera MCP w <code>.mcp.json</code>. Narzędzia wywołuje się bezpośrednio przez to API.</p>
             <ul>
-                <li><strong>Połączenie:</strong> Serwer działa lokalnie pod adresem <code>{{ mcp_url }}</code>.</li>
-                <li><strong>Endpointy:</strong> Możesz odpytywać API zgodnie ze specyfikacją MCP HTTP.</li>
-                <li><strong>Testowanie:</strong> Uruchom zapytanie POST na główny endpoint, by zobaczyć dostępne narzędzia (np. log_viewer, db_query).</li>
+                <li><strong>Połączenie:</strong> Serwer działa pod adresem <code>{{ mcp_url }}</code> (host) / <code>http://mcp.local</code> (przez proxy).</li>
+                <li><strong>Logowanie:</strong> <code>POST /admin/login</code> z <code>{"username":"...","password":"..."}</code> (dane z <code>ADMIN_USERNAME</code>/<code>ADMIN_PASSWORD</code> w <code>.env</code>) zwraca <code>session_id</code> i ustawia ciasteczko <code>admin_session</code> — reszta API tego wymaga.</li>
+                <li><strong>Lista narzędzi:</strong> <code>GET /api/tools</code> (z sesją) — m.in. <code>hello</code>, <code>get_time</code>, <code>calculate</code>, <code>read_file</code>, <code>list_files</code>, <code>http_request</code>, <code>json_parse</code>.</li>
+                <li><strong>Wywołanie:</strong> <code>POST /api/tools/call</code> z sesją, body <code>{"tool":"...","arguments":{...}}</code>. Np. Brave Search (przez generyczne <code>http_request</code>, nie ma dedykowanego narzędzia): <code>{"tool":"http_request","arguments":{"url":"https://api.search.brave.com/res/v1/web/search?q=...","headers":"{\"X-Subscription-Token\":\"&lt;BRAVE_API_KEY&gt;\"}"}}</code>.</li>
             </ul>
         </div>
 

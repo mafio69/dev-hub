@@ -119,10 +119,14 @@ services:
       - devbox-net
     restart: unless-stopped
     depends_on:
-      - php
-      - portainer
-      - adminer
-      - mailpit
+      php:
+        condition: service_started
+      portainer:
+        condition: service_started
+      adminer:
+        condition: service_started
+      mailpit:
+        condition: service_healthy
 
 volumes:
   mysql_data:
