@@ -21,22 +21,22 @@ jobs:
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
       with:
-        php-version: '8.2'
-    
+        php-version: '8.5'
+
     - name: Get current log-viewer version
       id: current-version
       run: |
         CURRENT_VERSION=$(jq -r '.packages[] | select(.name == "mafio69/log-viewer") | .version' composer.lock)
         echo "version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
         echo "Current log-viewer version: $CURRENT_VERSION"
-    
+
     - name: Update log-viewer dependency
-      run: composer update mafio69/log-viewer --no-interaction --no-ansi
-    
+      run: composer update mafio69/log-viewer --no-interaction --no-ansi --ignore-platform-req=ext-ssh2
+
     - name: Get new log-viewer version
       id: new-version
       run: |
-        NEW_VERSION=$(composer show mafio69/log-viewer --no-ansi | grep 'versions' | grep -oE '[^ ]+$')
+        NEW_VERSION=$(jq -r '.packages[] | select(.name == "mafio69/log-viewer") | .version' composer.lock)
         echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
         echo "New log-viewer version: $NEW_VERSION"
     
